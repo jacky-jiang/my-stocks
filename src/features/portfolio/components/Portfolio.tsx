@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Trash2, Bot } from "lucide-react";
+import { Plus, Trash2, Bot, CircleHelp } from "lucide-react";
 import type { Holding, NewHoldingForm } from "../types/portfolio.types";
 import { fetchHoldingAiAnalysis } from "../api/portfolio-ai.api";
 import { AiBox } from "../../strategy/components/AiBox";
@@ -70,7 +70,20 @@ export function Portfolio() {
           <thead>
             <tr className="border-b border-gray-700 text-gray-500 text-xs">
               {["代码", "持股", "成本", "现价", "市值", "浮盈%", "权重", "AI", ""].map((h) => (
-                <th key={h} className="px-4 py-3 text-left font-medium">{h}</th>
+                <th key={h} className="px-4 py-3 text-left font-medium">
+                  {h === "现价" ? (
+                    <span className="inline-flex items-center gap-1">
+                      {h}
+                      <span
+                        className="text-gray-500 hover:text-gray-300 cursor-help"
+                        title="现价（指最近一个交易日收盘价）"
+                        aria-label="现价（指最近一个交易日收盘价）"
+                      >
+                        <CircleHelp size={12} />
+                      </span>
+                    </span>
+                  ) : h}
+                </th>
               ))}
             </tr>
           </thead>
